@@ -18,7 +18,7 @@ library(car) #For scatterplot()
 
 Importing our dataset
 ```{r data}
-rebellion_data <- read.csv("C:/Users...Multi-Agent Systems/Project Data/rebellion_data.csv", stringsAsFactors=TRUE)
+rebellion_data <- read.csv("data/processed/rebellion_data.csv", stringsAsFactors=TRUE)
  View(rebellion_data)
 ```
 

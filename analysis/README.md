@@ -4,7 +4,8 @@ This directory contains the R scripts and analysis for the Social Media Censorsh
 
 ## Files
 
-- `Linear Regression on Rebellion_data.R` - Main statistical analysis script performing linear regression on the experimental data
+- `linear_regression_rebellion.R` - Main statistical analysis script performing linear regression on the experimental data
+- `RebellionR.Rmd` - R Markdown document with detailed analysis and visualizations
 
 ## Analysis Overview
 
@@ -29,6 +30,7 @@ The statistical analysis examines the relationship between social media censorsh
 1. Ensure R is installed with required packages
 2. Set working directory to the project root
 3. Run: `source("analysis/linear_regression_rebellion.R")`
+4. For detailed analysis: open `analysis/RebellionR.Rmd` in RStudio
 
 ## Results
 

@@ -2,6 +2,9 @@
 
 A Multi-Agent Systems project investigating how social media censorship affects the outburst of rebellions in societies, using an extended NetLogo model based on Epstein's 2002 Rebellion model.
 
+![Demo](demo.gif)
+*Simulation showing rebellion dynamics with high government legitimacy and low censorship*
+
 ## Overview
 
 This project extends Joshua Epstein's classic "Rebellion" model to examine the relationship between social media censorship and civil unrest. The original model simulates civil violence and decentralized upheaval dynamics. Our extension introduces social media networks and censorship mechanisms to understand their impact on rebellion outbreaks.
@@ -43,14 +46,21 @@ rebellion-sim/
 │   └── original_epstein_rebellion_model.nlogo # Original Epstein model
 ├── data/                              # Experimental data
 │   ├── raw/                          # Raw experimental results
+│   │   ├── condition1.xlsx          # No censorship condition
+│   │   ├── condition2.csv           # Partial censorship  
+│   │   ├── condition3.xlsx          # Heavy censorship
+│   │   ├── condition4.csv           # Complete censorship
+│   │   └── data_creation.txt        # Dataset creation notes
 │   └── processed/                    # Cleaned and processed datasets
+│       └── rebellion_data.csv       # Combined dataset for analysis
 ├── analysis/                          # Statistical analysis scripts
-│   └── linear_regression_rebellion.R
+│   ├── linear_regression_rebellion.R     # Main R analysis script
+│   └── RebellionR.Rmd                    # R Markdown analysis document
 ├── docs/                             # Documentation and reports
 │   ├── report.pdf                  # Project report
 │   ├── RebellionR.Rmd              # R Markdown analysis
 │   ├── RebellionR.docx             # R analysis document
-│   ├── R_code_output.docx          # R code output
+│   ├── R_output.docx               # R code output
 │   └── data_creation.txt           # Conditions definition
 ```
 
