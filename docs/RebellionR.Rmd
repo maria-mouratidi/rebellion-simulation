@@ -1,0 +1,81 @@
+---
+title: "Rebellion Rstudio Appendix"
+author: "Group 69"
+date: "01/12/2021"
+output:
+  word_document: default
+  pdf_document: default
+---
+Required R studio packages
+```{r setup}
+library(psych) #For describe() and describeBy()
+library(lm.beta) # For lm.beta()
+library(ggplot2) # For ggplot()
+library(gvlma) #For gvlma()
+library(performance) #For check_model()
+library(car) #For scatterplot()
+```
+
+Importing our dataset
+```{r data}
+rebellion_data <- read.csv("C:/Users...Multi-Agent Systems/Project Data/rebellion_data.csv", stringsAsFactors=TRUE)
+ View(rebellion_data)
+```
+
+
+Descriptive statistics of our dataset
+```{r descriptives}
+describe(rebellion_data)
+describeBy(rebellion_data ~ censorship)
+describeBy(rebellion_data ~ gov.legitimacy)
+```
+
+Setting low censorship as the reference level
+```{r reference}
+rebellion_data$censorship <- relevel(rebellion_data$censorship, ref="low")
+```
+
+Getting the toal of the agents
+```{r total}
+rebellion_data$total <- rebellion_data$active + rebellion_data$quiet + rebellion_data$jailed
+mean(rebellion_data$total)
+View(rebellion_data)
+```
+
+Generating the active agents' ratio
+```{r ratio}
+rebellion_ratio = rebellion_data$active / 
+  (rebellion_data$active + rebellion_data$quiet + rebellion_data$jailed)
+```
+
+Linear Model
+```{r model}
+model <- lm(rebellion_ratio ~ censorship * gov.legitimacy, data=rebellion_data)
+summary(model)
+
+confint(model)
+lm.beta(model)
+```
+
+Plotting our data
+```{r plot, echo = FALSE }
+plot(model)
+
+ggplot(data=rebellion_data, aes(x=gov.legitimacy, y=active, group=censorship, color=censorship))+ 
+  geom_line(stat='summary', fun.y='mean') + 
+  geom_point(stat='summary', fun.y='mean')
+
+boxplot(rebellion_ratio ~ censorship * gov.legitimacy, data=rebellion_data, 
+        xlab = "Censorship : Legitimacy",
+        ylab = "Active Ratio", main = "Rebellion",
+        col=c("darkseagreen3", "darksalmon", "darksalmon", "brown"), theme(aspect.ratio=2))
+```
+
+Linear Regression Formula (standardized)
+$$\begin{aligned} \operatorname{\widehat{rebellion}} &= 0.19 + 0.11(\operatorname{censorship}) 
++ 0.38(\operatorname{legitimacy}) + 0.67(\operatorname{censorship * legitimacy}) + 0.01 \end{aligned}$$
+Checking Linear Regression Assumptions
+```{r assumptions}
+check_model(model)
+gvlma(model)
+```

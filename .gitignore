@@ -1,0 +1,31 @@
+# Ignore NetLogo temporary files
+*.tmp
+*.nlogo~
+
+# Ignore R temporary files
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore output files that shouldn't be tracked
+*.log
+*.out
+
+# Ignore large data files (uncomment if needed)
+# *.xlsx
+# *.csv
+
+# Ignore personal notes
+notes.txt
+todo.txt
